@@ -1,45 +1,20 @@
-public class Viewer {
+public class Viewer extends Person {
 
-    // Attributes
-    private String name;
-    private int age;
+    // Attribute
     private String email;
 
     // Constructor
     public Viewer(String name, int age, String email) {
-        setName(name);
-        setAge(age);
+        super(name, age);
         setEmail(email);
     }
 
-    // Getters
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
+    // Getter
     public String getEmail() {
         return email;
     }
 
-    // Setters with validation
-    public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be empty");
-        }
-        this.name = name;
-    }
-
-    public void setAge(int age) {
-        if (age < 0 || age > 120) {
-            throw new IllegalArgumentException("Invalid age");
-        }
-        this.age = age;
-    }
-
+    // Setter with validation
     public void setEmail(String email) {
         if (email == null || !email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
             throw new IllegalArgumentException("Invalid email address");
@@ -47,14 +22,44 @@ public class Viewer {
         this.email = email;
     }
 
-    // Methods
+    // Overridden method
+    @Override
     public void displayInfo() {
-        System.out.println("Viewer: " + name);
-        System.out.println("Age: " + age);
+        System.out.println("Viewer: " + getName());
+        System.out.println("Age: " + getAge());
         System.out.println("Email: " + email);
     }
 
-    public boolean isAdult() {
-        return age >= 18;
+    // Converts Viewer object into a readable String
+    @Override
+    public String toString() {
+        return "Viewer{" +
+                "name='" + getName() + '\'' +
+                ", age=" + getAge() +
+                ", email='" + email + '\'' +
+                '}';
     }
+
+    // Compares two Viewer objects
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Viewer viewer = (Viewer) obj;
+
+        return getName().equals(viewer.getName())
+                && getAge() == viewer.getAge()
+                && email.equals(viewer.email);
+    }
+
+    // Generates hash code
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(getName(), getAge(), email);
+    }
+
 }

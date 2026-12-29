@@ -1,12 +1,12 @@
+import java.util.Objects;
+
 public class Film {
 
-    // Attributes
     private String title;
     private String genre;
     private int duration;
     private double rating;
 
-    // Constructor
     public Film(String title, String genre, int duration, double rating) {
         setTitle(title);
         setGenre(genre);
@@ -14,7 +14,6 @@ public class Film {
         setRating(rating);
     }
 
-    // Getters
     public String getTitle() {
         return title;
     }
@@ -31,7 +30,6 @@ public class Film {
         return rating;
     }
 
-    // Setters with validation
     public void setTitle(String title) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be empty");
@@ -60,7 +58,6 @@ public class Film {
         this.rating = rating;
     }
 
-    // Methods
     public void displayInfo() {
         System.out.println("Film: " + title);
         System.out.println("Genre: " + genre);
@@ -70,5 +67,36 @@ public class Film {
 
     public boolean isLongMovie() {
         return duration > 120;
+    }
+
+    @Override
+    public String toString() {
+        return "Film{" +
+                "title='" + title + '\'' +
+                ", genre='" + genre + '\'' +
+                ", duration=" + duration +
+                ", rating=" + rating +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Film film = (Film) obj;
+
+        return duration == film.duration
+                && Double.compare(rating, film.rating) == 0
+                && title.equals(film.title)
+                && genre.equals(film.genre);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, genre, duration, rating);
     }
 }
